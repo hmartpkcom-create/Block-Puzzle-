@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Block Puzzle Pro</string>
+    <!-- Production Google AdMob App ID and Ad Unit IDs -->
+    <string name="admob_app_id">ca-app-pub-2640031743175864~3164383529</string>
+    <string name="admob_banner_id">ca-app-pub-2640031743175864/7003876989</string>
+    <string name="admob_interstitial_id">ca-app-pub-2640031743175864/3958590444</string>
+    <string name="admob_rewarded_id">ca-app-pub-2640031743175864/9775536670</string>
+</resources>

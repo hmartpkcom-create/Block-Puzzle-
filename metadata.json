@@ -1,0 +1,6 @@
+{
+  "name": "Block Puzzle Pro",
+  "description": "An offline-ready 8x8 geometric block puzzle game with daily challenges, custom themes, coins, local stats, and Google AdMob integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
