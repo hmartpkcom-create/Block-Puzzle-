@@ -68,34 +68,50 @@ KEY FEATURES
 
 ---
 
-## 4. How to Get Your Signed Release APK
+## 4. How to Get Your Signed Release APK (Required by Uptodown)
 
-### Option A: Directly in AI Studio
-1. Open the **Settings / Export menu** in AI Studio and choose **Generate APK** (or **Export ZIP** to open in Android Studio).
+> **Important:** Never upload `app-debug.apk` to Uptodown. Uptodown rejects debug-signed APKs. You must upload a **signed release APK** (`app-release.apk`).
 
-### Option B: In Android Studio (Best for Stores)
+### Option A: Automated Build on GitHub (`hmartpkcom-create/Block-Puzzle` — No PC Required)
+This repository includes `.github/workflows/build-apk.yml`.
+1. Sync your latest project changes from AI Studio to `hmartpkcom-create/Block-Puzzle`.
+2. Create your permanent upload keystore once (`alias` must be `upload` to match `app/build.gradle.kts`):
+   ```bash
+   keytool -genkeypair -v -keystore my-upload-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   base64 -w 0 my-upload-key.jks > keystore_base64.txt
+   ```
+   *(Keep `my-upload-key.jks` and passwords safe — you need the same key for future app updates.)*
+3. In GitHub repo **Settings > Secrets and variables > Actions**, add 3 secrets:
+   - `RELEASE_KEYSTORE_BASE64` (contents of `keystore_base64.txt`)
+   - `STORE_PASSWORD`
+   - `KEY_PASSWORD`
+4. Open the **Actions** tab > **Build Block Puzzle Pro APK** > **Run workflow**.
+5. Download the **`block-puzzle-pro-signed-release-uptodown`** artifact (`app-release.apk`).
+
+### Option B: In Android Studio (PC)
 1. Download/export the project ZIP and open it in **Android Studio**.
-2. Click **Build > Generate Signed Bundle / APK...**
-3. Choose **APK** > **Next**.
-4. Click **Create new...** to make your keystore file (`my-upload-key.jks`) — **save this `.jks` file and passwords safely!** You need the same key for future app updates.
-5. Select **release** build variant and click **Create**.
-6. Your upload-ready APK will be generated at:
-   `app/build/outputs/apk/release/app-release.apk`
+2. Click **Build > Generate Signed Bundle / APK...** > **APK** > **Next**.
+3. Click **Create new...** to create `my-upload-key.jks` (Key alias: `upload`), select **release**, and click **Create**.
+4. Upload `app/build/outputs/apk/release/app-release.apk` to Uptodown.
 
 ---
 
-## 5. Free Privacy Policy & `app-ads.txt` Hosting (2 Minutes)
-Uptodown, Amazon Appstore, and AdMob ask for a **Privacy Policy URL**:
-1. Go to **GitHub Pages** (`github.com`), **Google Sites** (`sites.google.com`), or **Netlify Drop** (`app.netlify.com/drop`) — all free.
-2. Upload `store_assets/privacy-policy.html` (already pre-filled with `hmartpk.com@gmail.com`) and `store_assets/app-ads.txt`.
-3. Paste the public link as your **Privacy Policy URL** in your Uptodown developer listing, and add your domain to your AdMob app settings so `app-ads.txt` verifies automatically.
+## 5. Free Privacy Policy & `app-ads.txt` Hosting via GitHub Pages
+Your `/docs/` folder is already prepared with `index.html`, `privacy-policy.html` (`hmartpk.com@gmail.com`), and `app-ads.txt`.
+1. In GitHub `hmartpkcom-create/Block-Puzzle` > **Settings > Pages**, set **Source** to **Deploy from a branch**, select **`main`** and **`/docs`**, and click **Save**.
+2. Your live URLs will be:
+   - **Developer Website:** `https://hmartpkcom-create.github.io/Block-Puzzle/`
+   - **Privacy Policy URL (for Uptodown):** `https://hmartpkcom-create.github.io/Block-Puzzle/privacy-policy.html`
+3. **For AdMob `app-ads.txt` verification:** AdMob checks the root domain (`https://hmartpkcom-create.github.io/app-ads.txt`), so create a public repo named `hmartpkcom-create.github.io` with `store_assets/app-ads.txt` at its root, and set `https://hmartpkcom-create.github.io` as your developer website in AdMob.
 
 ---
 
-## 6. Quick Upload Checklist (Uptodown Focus)
-- **Uptodown (Primary Target):**
-  1. Register or sign in with your verified developer account at `uptodown.com/developers`.
-  2. Click **Add App** and set package name `com.aistudio.blockpuzzlepro.kxvqzm`, title `Block Puzzle Pro`, support email `hmartpk.com@gmail.com`, and description above.
-  3. Upload `store_assets/icon_512x512.png`, `store_assets/feature_graphic_1024x500.png`, and **3–5 genuine gameplay screenshots** captured from your Android phone/emulator.
-  4. Upload your **signed release APK** (`app-release.apk`) built with your upload keystore and submit for Uptodown review.
-- **Optional Backup Store (Amazon Appstore):** Create free account at `developer.amazon.com` -> **Add a New App (Android)** -> Fill listing text above -> Upload `icon_512x512.png`, `feature_graphic_1024x500.png`, screenshots, and `app-release.apk`.
+## 6. Anti-Rejection Checklist for Uptodown
+- [x] Unique package ID (`com.aistudio.blockpuzzlepro.kxvqzm`) — not `com.example`
+- [x] Production AdMob IDs configured & `hmartpk.com@gmail.com` in-app + in `privacy-policy.html`
+- [x] Minimal permissions only (`INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE`)
+- [x] Zero template/placeholder text inside the app
+- [x] `store_assets/icon_512x512.png` and `store_assets/feature_graphic_1024x500.png` ready
+- [ ] **You must upload a Signed Release APK** (`app-release.apk`, NOT debug APK)
+- [ ] **You must enable GitHub Pages** (`/docs`) so your Privacy Policy URL works live
+- [ ] **You must capture 3–5 real gameplay screenshots** after installing the APK on your phone and upload them to Uptodown
